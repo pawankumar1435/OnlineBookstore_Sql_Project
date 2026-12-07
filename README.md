@@ -1,4 +1,4 @@
-# Online Bookstore SQL Project
+# 📚Online Bookstore SQL Project
 
 A PostgreSQL-based database project for managing and analysing an online
 bookstore. The project creates a relational database, defines tables for
@@ -10,10 +10,10 @@ questions.
 
 The database is designed around three core entities:
 
--   **Books** --- book catalogue details, including title, author,
+-   **📗Books** --- book catalogue details, including title, author,
     genre, publication year, price and available stock.
--   **Customers** --- customer names and contact/location information.
--   **Orders** --- order date, quantity and total amount, linked to the
+-   **👨🏻Customers** --- customer names and contact/location information.
+-   **🧾Orders** --- order date, quantity and total amount, linked to the
     relevant customer and book.
 
 The SQL script includes database and table creation, CSV import
@@ -41,6 +41,13 @@ filtering, sorting, aggregation, joins, subqueries and grouping.
                                       `Order_Date`, `Quantity`,
                                       `Total_Amount`
   -----------------------------------------------------------------------
+  
+
+## ER Diagram of the tables which are used in this data
+
+
+<img width="1214" height="1446" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/96599bae-867a-4af1-8076-796543c8ccb9" />
+
 
 ### Relationships
 
@@ -51,7 +58,7 @@ filtering, sorting, aggregation, joins, subqueries and grouping.
 `Orders.Customer_ID` references `Customers.Customer_ID`, and
 `Orders.Book_ID` references `Books.Book_ID`.
 
-## Technology
+## Technologies Used
 
 -   **Database:** PostgreSQL
 -   **Language:** SQL
@@ -71,7 +78,7 @@ The SQL script expects three input files:
 -   `Orders.csv`
 
 Place these files in an accessible location before running the import
-statements. The CSV files are not included in this project script.
+statements.
 
 ## Getting Started
 
@@ -137,16 +144,14 @@ then run the table creation, data import and query sections.
 
 ## SQL Topics Demonstrated
 
-The project contains two query sections.
+The project contains two query sections - Basic and Advance.
 
-### Basic Queries
-
-Examples include:
+### Basic Queries :
 
 1.  Retrieve books belonging to the Fiction genre.
 2.  Find books published after 1950.
 3.  List customers from Canada.
-4.  Retrieve orders placed in November.
+4.  Retrieve orders placed in November 2023.
 5.  Calculate the total stock of books.
 6.  Identify the most expensive book.
 7.  Find customers who ordered more than one copy.
@@ -155,9 +160,7 @@ Examples include:
 10. Identify the book with the lowest stock.
 11. Calculate total revenue from orders.
 
-### Advanced Queries
-
-Examples include:
+### Advanced Queries :
 
 1.  Calculate the number of books sold by genre.
 2.  Find the average price of Fantasy books.
@@ -179,37 +182,7 @@ Examples include:
 -   `INNER JOIN` and `LEFT JOIN`
 -   `GROUP BY` and `HAVING`
 -   Subqueries
--   `COALESCE()` and `EXTRACT()`
-
-## Notes and Possible Improvements
-
--   The November orders query currently filters on
-    `EXTRACT(MONTH FROM Order_Date) = 11`, which returns November orders
-    from **all years**. To restrict it to November 2023, use a date
-    range such as:
-
-    ``` sql
-    WHERE Order_Date >= DATE '2023-11-01'
-      AND Order_Date < DATE '2023-12-01';
-    ```
-
--   The final stock analysis query currently gives the calculated
-    remaining-stock expression the alias `Order_Quantity`, which
-    duplicates the alias used for the ordered quantity. Consider
-    renaming the calculated column to `Remaining_Stock` for clarity.
-
--   The current stock calculation subtracts the sum of all recorded
-    order quantities from the `Books.Stock` value. Confirm whether
-    `Stock` represents initial stock or current stock before
-    interpreting the result, to avoid double-counting stock reductions.
-
--   For a more robust database, consider adding `NOT NULL`, `CHECK` and
-    other suitable constraints (for example, positive prices and
-    quantities), as well as indexes on frequently joined or filtered
-    columns.
-
--   Consider adding a unique constraint to customer email addresses if
-    each customer is expected to have a distinct email.
+-   `COALESCE()`
 
 ## Purpose
 
